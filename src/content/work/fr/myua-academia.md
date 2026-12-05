@@ -24,7 +24,7 @@ link: https://my-ua-academia.vercel.app
 ![Playwright](https://img.shields.io/badge/Playwright-gray?logo=playwright)
 
 ### En bref
-MyUA Academia un modèle Québécquois de fonctionnement d'une université : candidature, admission, inscription aux cours par session, facturation, notes, gestion des employés et de leurs contrats. Trois rôles (étudiant, professeur, directeur/secrétaire/administrateur) ont chacun leur espace.
+MyUA Academia reproduit le fonctionnement d'une université québécoise : candidature, admission, inscription aux cours par session, facturation, notes, gestion des employés et de leurs contrats. Trois rôles (étudiant, professeur, directeur/secrétaire/administrateur) ont chacun leur espace.
 
 Au-delà de l'application, c'est un projet **DevOps de bout en bout** : chaque push est testé, chaque pull request passe des tests E2E, et chaque fusion sur `main` déploie automatiquement sur deux cibles, une infrastructure **AWS décrite en Terraform** et une version gratuite **Vercel + Render + Neon**.
 
@@ -40,7 +40,7 @@ Au-delà de l'application, c'est un projet **DevOps de bout en bout** : chaque p
 - **Base privée** : RDS n'est pas exposée sur Internet, seul le security group de l'API peut la joindre. L'accès d'administration passe par un tunnel SSM.
 - **Secrets** dans AWS Secrets Manager, lus par l'API grâce au rôle IAM de l'instance, jamais dans le dépôt.
 - **Tout est en Terraform** (VPC, IAM, CloudFront, S3, Elastic Beanstalk, RDS, ECR), avec un état distant verrouillé. L'environnement se recrée avec `terraform apply` et se détruit à la fin de l'offre gratuite.
-- **Evolution** : remplacement d'EBS par EKS.
+- **Prochaine étape** : remplacer Elastic Beanstalk par EKS (Kubernetes).
 
 ##### Pipeline CI/CD
 <image src="/portfolio/assets/myua/cicd.png" width=700 center>
