@@ -22,8 +22,8 @@ MyUA Academia is a full-stack school management platform designed to centralize 
 
 ### Key Features
 ##### Admission & Onboarding
-<image src="/portfolio/assets/myua/admission1.png" width=400 center>
-<image src="/portfolio/assets/myua/admission2.png" width=400 center>
+<image src="/portfolio/assets/myua/home.png" width=400 center>
+<image src="/portfolio/assets/myua/admissionprograms.png" width=400 center>
 <image src="/portfolio/assets/myua/admission3.png" width=400 center>
 <image src="/portfolio/assets/myua/admission4.png" width=400 center>
 <image src="/portfolio/assets/myua/admission5.png" width=400 center>
@@ -33,7 +33,7 @@ MyUA Academia is a full-stack school management platform designed to centralize 
 Public application form with program selection (up to 2), password complexity requirements, and document upload. The full process includes application review, payment of the application fee ($120), and email confirmation. 
 
 ##### Student sspace
-<image src="/portfolio/assets/myua/sspace1.png" width=400 center><image src="/portfolio/assets/myua/sspace2.png" width=400 center>
+<image src="/portfolio/assets/myua/studentspacedash.png" width=400 center><image src="/portfolio/assets/myua/studentspaceprofile.png" width=400 center>
 <image src="/portfolio/assets/myua/sspace4.png" width=400 center><image src="/portfolio/assets/myua/sspace5.png" width=400 center>
 <image src="/portfolio/assets/myua/sspace6.png" width=400 center>
 
@@ -43,7 +43,8 @@ Public application form with program selection (up to 2), password complexity re
 * Transcript with color-coded honors badges
 
 ##### Professeur space
-<image src="/portfolio/assets/myua/pspace1.png" width=500 center>
+<image src="/portfolio/assets/myua/professorspacedash.png" width=500 center>
+<image src="/portfolio/assets/myua/professorspacestudentlist.png" width=500 center>
 <image src="/portfolio/assets/myua/pspace2.png" width=500 center>
 <image src="/portfolio/assets/myua/pspace3.png" width=500 center>
 
@@ -53,7 +54,7 @@ Public application form with program selection (up to 2), password complexity re
 
 ##### Admin space
 <image src="/portfolio/assets/myua/aspace1.png" width=500 center>
-<image src="/portfolio/assets/myua/aspace2.png" width=500 center>
+<image src="/portfolio/assets/myua/adminspacestudentslist.png" width=500 center>
 <image src="/portfolio/assets/myua/aspace3.png" width=500 center>
 <image src="/portfolio/assets/myua/aspace4.png" width=500 center>
 
@@ -88,21 +89,6 @@ Public application form with program selection (up to 2), password complexity re
 </div>
 
 <div style="color: #3b82f6; font-weight: 500; font-size: 0.9em; line-height: 1.5; border-left: 2px solid #3b82f6; padding-left: 15px; margin: 20px 0;">
-  🔵 <strong>Demo Data<br/>
-  The application is populated with sample data to allow users to fully explore the three areas without creating an account.<br/><br/>
-
-  Administrators :
-  <ul style="margin: 5px 0;">
-    <li>Emma : emp1 Emma1234-</li>
-  </ul><br/>
-  Professors :
-  <ul style="margin: 5px 0;">
-    <li>Curry : CURS14151988RN0 curry.</li>
-    <li>Rihanna : FENR20351988PF0 Rihanna1234-</li>
-  </ul><br/>
-  Students :
-  <ul style="margin: 5px 0;">
-    <li>Koffi : ABAK1628199914 ABAKbienvenido29.</li>
-    <li>Wei : CHEW7758200122 Wei1234-.</li>
-  </ul><br/>
+  🔵 <strong>One-click demo</strong><br/>
+  On the login pages, pick a role (administrator, director, secretary, professor or student) and you are signed in with a read-only demo account. No credentials to copy. The interface is in French.
 </div>
