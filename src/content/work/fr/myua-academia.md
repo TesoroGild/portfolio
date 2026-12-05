@@ -1,108 +1,117 @@
 ---
-title: MyUAAcademia
+title: MyUA Academia
 publishDate: 2026-03-25 00:00:00
 img: /portfolio/assets/myua/logo.png
-img_alt: MYUA's Logo
+img_alt: Logo de MyUA Academia
 description: |
-  Plateforme de gestion académique multi-rôles (étudiant, professeur, admin)
+  Plateforme de gestion universitaire multi-rôles, de l'admission aux notes, déployée en continu sur AWS (Terraform) et sur une offre gratuite
 tags:
-  - Design
   - Dev
+  - DevOps
+  - Cloud
+  - Design
 link: https://my-ua-academia.vercel.app
 ---
 
-![Static Badge](https://img.shields.io/badge/React-gray?logo=react)
-![Static Badge](https://img.shields.io/badge/Tailwind-gray?logo=Tailwindcss)
-![Static Badge](https://img.shields.io/badge/Flowbite-gray?logo=react)
-![Static Badge](https://img.shields.io/badge/React--Hook--Form-gray?logo=react)
-[<img src="https://img.shields.io/badge/My SQl Server-yellow.svg">]()
+![React](https://img.shields.io/badge/React%2018-gray?logo=react)
+![Tailwind](https://img.shields.io/badge/Tailwind-gray?logo=tailwindcss)
+![.NET](https://img.shields.io/badge/.NET%209-gray?logo=dotnet)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-gray?logo=postgresql)
+![Docker](https://img.shields.io/badge/Docker-gray?logo=docker)
+![Terraform](https://img.shields.io/badge/Terraform-gray?logo=terraform)
+![AWS](https://img.shields.io/badge/AWS-gray?logo=amazonwebservices)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-gray?logo=githubactions)
+![Playwright](https://img.shields.io/badge/Playwright-gray?logo=playwright)
 
-### À propos
-MyUA Academia est une plateforme de gestion scolaire full-stack pensée pour centraliser les opérations d'un établissement d'enseignement supérieur. Le projet couvre l'intégralité du cycle de vie académique — de l'admission d'un étudiant jusqu'à la saisie des notes — en exposant trois espaces distincts selon le rôle de l'utilisateur connecté.
+### En bref
+MyUA Academia un modèle Québécquois de fonctionnement d'une université : candidature, admission, inscription aux cours par session, facturation, notes, gestion des employés et de leurs contrats. Trois rôles (étudiant, professeur, directeur/secrétaire/administrateur) ont chacun leur espace.
 
-### Fonctionnalités Clés
-##### Admission & Onboarding
-<image src="/portfolio/assets/myua/admission1.png" width=400 center>
-<image src="/portfolio/assets/myua/admission2.png" width=400 center>
-<image src="/portfolio/assets/myua/admission3.png" width=400 center>
-<image src="/portfolio/assets/myua/admission4.png" width=400 center>
-<image src="/portfolio/assets/myua/admission5.png" width=400 center>
-<image src="/portfolio/assets/myua/admission6.png" width=400 center>
-<image src="/portfolio/assets/myua/admission7.png" width=400 center>
+Au-delà de l'application, c'est un projet **DevOps de bout en bout** : chaque push est testé, chaque pull request passe des tests E2E, et chaque fusion sur `main` déploie automatiquement sur deux cibles, une infrastructure **AWS décrite en Terraform** et une version gratuite **Vercel + Render + Neon**.
 
-Formulaire d'admission public avec sélection de programmes (max 2), règles de complexité du mot de passe et upload de documents. Le flow complet couvre la vérification du dossier, le paiement des frais d'adhésion (120 $) et la confirmation par email.
+- **Mon rôle** : Conception, front React, back ASP.NET Core, infrastructure, CI/CD et bases de données.
+- **Volume** : plus de 700 tests automatisés (front, API, E2E), une vingtaine d'écrans, plus de 600 commits.
+- **Démo** : connexion en un clic avec un compte de démonstration par rôle, en lecture seule, sans identifiant à recopier.
+
+### Architecture et DevOps
+##### Infrastructure AWS
+<image src="/portfolio/assets/myua/archi-aws.png" width=700 center>
+
+- **Une seule distribution CloudFront** sert le front (S3 privé) et l'API (Elastic Beanstalk) : même origine, donc un cookie de session HttpOnly sans contournement CORS.
+- **Base privée** : RDS n'est pas exposée sur Internet, seul le security group de l'API peut la joindre. L'accès d'administration passe par un tunnel SSM.
+- **Secrets** dans AWS Secrets Manager, lus par l'API grâce au rôle IAM de l'instance, jamais dans le dépôt.
+- **Tout est en Terraform** (VPC, IAM, CloudFront, S3, Elastic Beanstalk, RDS, ECR), avec un état distant verrouillé. L'environnement se recrée avec `terraform apply` et se détruit à la fin de l'offre gratuite.
+- **Evolution** : remplacement d'EBS par EKS.
+
+##### Pipeline CI/CD
+<image src="/portfolio/assets/myua/cicd.png" width=700 center>
+
+- **Tests par niveau** : lint et tests unitaires à chaque push, tests d'API et E2E Playwright sur chaque pull request, déploiement uniquement depuis `main`.
+- **Fusion bloquée** si un check échoue.
+- **Traçabilité** : chaque image Docker porte le SHA de son commit.
+- **Conventional Commits**, un sujet par commit, et une spec écrite avant chaque changement de contrat entre le front et l'API.
+
+### Fonctionnalités clés
+##### Admission
+<image src="/portfolio/assets/myua/home.png" width=400 center>
+<image src="/portfolio/assets/myua/admissionprograms.png" width=400 center>
+
+- Formulaire public en plusieurs étapes : 0 à 3 programmes, documents joints, téléphone international, 120 $ de frais par programme (paiement simulé).
+- Chaque candidature a son propre statut, géré par une **machine à états** côté API :
+
+<image src="/portfolio/assets/myua/admission.png" width=550 center>
+
+- Page « Mes candidatures » : l'étudiant suit chaque programme et accepte ou décline chaque admission. L'espace étudiant s'ouvre dès qu'un programme est accepté.
 
 ##### Espace étudiant
-<image src="/portfolio/assets/myua/sspace1.png" width=400 center><image src="/portfolio/assets/myua/sspace2.png" width=400 center>
-<image src="/portfolio/assets/myua/sspace4.png" width=400 center><image src="/portfolio/assets/myua/sspace5.png" width=400 center>
-<image src="/portfolio/assets/myua/sspace6.png" width=400 center>
- 
-* Inscription aux cours avec détection de conflits horaires et gestion du panier
-* Facturation par session avec calcul dynamique (cours + frais fixes)
-* Suivi du cheminement académique (cours réussis / en cours / à prendre)
-* Bulletin de notes avec badges de mention colorés
+<image src="/portfolio/assets/myua/studentspacedash.png" width=400 center><image src="/portfolio/assets/myua/studentspaceprofile.png" width=400 center>
+
+- **Inscription aux cours par session**, sur le modèle québécois (Hiver, Été, Automne) : période d'inscription, abandon sans échec, verrouillage. Chaque refus a un message clair (conflit d'horaire, 5 cours maximum, inscriptions fermées…).
+- Facturation par session, bulletin, cheminement, emploi du temps.
+- Profil : l'étudiant gère ses coordonnées. L'état civil n'est corrigé que par le registrariat, comme dans une vraie université.
 
 ##### Espace professeur
-<image src="/portfolio/assets/myua/pspace1.png" width=500 center>
-<image src="/portfolio/assets/myua/pspace2.png" width=500 center>
-<image src="/portfolio/assets/myua/pspace3.png" width=500 center>
+<image src="/portfolio/assets/myua/professorspacedash.png" width=500 center>
+<image src="/portfolio/assets/myua/professorspacestudentlist.png" width=500 center>
 
-* Navigation drill-down Niveau → Programme → Cours → Étudiants inscrits
-* Saisie des notes par select de mention (A+… E) avec import CSV et barre de progression
-* Planning académique hebdomadaire et consultation des disponibilités de salles
+- Cours de la session, étudiants inscrits, saisie des notes (import CSV), emploi du temps de la session en cours, disponibilités des salles.
 
-##### Espace admin
+##### Espace administration
 <image src="/portfolio/assets/myua/aspace1.png" width=500 center>
-<image src="/portfolio/assets/myua/aspace2.png" width=500 center>
-<image src="/portfolio/assets/myua/aspace3.png" width=500 center>
-<image src="/portfolio/assets/myua/aspace4.png" width=500 center>
+<image src="/portfolio/assets/myua/adminspacestudentslist.png" width=500 center>
+<image src="/portfolio/assets/myua/adminspacesetcontracts.png" width=500 center>
 
-* Gestion complète des employés : création, validation de dossiers, activation de comptes
-* Système de contrats (postes ouverts) avec auto-remplissage lors de la création d'un employé
-* Attribution des professeurs aux séances de cours
-* Planning établissement filtré par professeur ou par salle
-
+- **Dossiers étudiants** : liste filtrée par état de dossier, faculté et département ; décision par candidature, avec motif en cas de refus ; aperçu sécurisé des documents.
+- **Employés et contrats** : l'accès et le rôle d'un employé découlent de son contrat (voir plus bas). Écran d'attribution des contrats, suspension, titulaires de chaque poste.
+- **Sessions et planning** : planning de l'établissement et de chaque salle, une session à la fois ; inscription hors délai par le personnel ; copie des séances d'une session à l'autre.
+- Recherche sans accents, tri naturel (« INF2 » avant « INF10 ») et pagination sur toutes les listes longues.
 
 ### Points forts techniques
-- **Architecture RBAC** : Quatre rôles (étudiant, professeur, employé, admin) avec routing et composants conditionnels côté React, JWT côté API.
-- **Modélisation des contrats** : Séparation entre le template de poste (Contracts) et l'instance individuelle (EmployeesContracts) — salaire négocié, dates réelles — reflétant une logique RH réaliste.
-- **Gestion d'état asynchrone** : Résolution du problème N+1 (calcul de sous-totaux, notes) en retournant les données directement depuis les appels async plutôt que de lire le state React après set.
-- **UX multi-rôles** : Un seul composant Sidebar et une seule page 404 contextuelle s'adaptent au rôle connecté sans duplication de code.
+- **Le rôle vient du contrat, pas de la personne.** Chaque poste accorde un rôle. À la connexion, l'API vérifie la suspension, puis le contrat en cours (avec 30 jours de grâce après la fin) et en déduit le rôle. Un contrat terminé coupe l'accès sans intervention manuelle.
 
-### Défis & Apprentissage
-- **Flux de données imbriquées** : Gérer des entités fortement liées (programmes → cours → séances → étudiants → notes) a nécessité une réflexion poussée sur les endpoints et les jointures SQL pour éviter les appels en cascade côté front.
-- **Séparation des responsabilités** : La distinction isValidated / isActivated sur les employés illustre un cas concret où deux états métier proches requièrent des champs séparés pour rester sémantiquement corrects.
-- **Cohérence visuelle à grande échelle** : Plus de 30 pages avec des patterns réutilisables (drill-down, liste + panneau latéral, pills de filtre) conçus pour rester cohérents sans design system formel.
+<image src="/portfolio/assets/myua/employee-access.png" width=700 center>
+
+- **Sécurité** : session JWT dans un cookie HttpOnly, revalidée au chargement et synchronisée entre onglets ; vérification du propriétaire des données (un étudiant ne lit que les siennes) ; comptes démo en lecture seule ; limitation du nombre de requêtes par IP sur la connexion et l'inscription ; fichiers servis par une route authentifiée.
+- **Erreurs prévisibles** : l'API renvoie un code métier (`SCHEDULE_CONFLICT`, `NO_ACTIVE_CONTRACT`…), le front le traduit en message clair. Les services front ne lèvent jamais d'exception, et un intercepteur unique gère l'expiration et la fin de session.
+- **Configuration plutôt que code** : les dates de session viennent de la configuration (fuseau de Toronto) ; aucune année n'est codée en dur.
+
+### Défis et apprentissages
+- **Deux sources de vérité.** Au départ, le rôle d'un employé était stocké sur son compte, avec un drapeau « validé ». Rien ne le reliait à ses contrats. J'ai remplacé ces champs par un rôle **calculé** à partir du contrat en cours, et la validation par une **suspension**. Leçon : quand une valeur peut se déduire de données existantes, la déduire supprime toute une classe d'incohérences.
+- **Un front et une API qui ne se parlaient pas sur AWS.** Deux distributions CloudFront, c'était deux domaines : erreurs CORS, contenu mixte HTTP/HTTPS, cookie bloqué. La solution, une seule distribution avec un routage par chemin, a réglé les trois problèmes d'un coup.
+- **Des tests qui échouaient seulement en CI.** Deux cas : une pagination remise à zéro dans un `useEffect`, et un calendrier qui reprenait le focus via un `setTimeout`. Sur une machine rapide, tout passait ; sur un runner GitHub, l'action suivante était écrasée. Leçon : un test instable est souvent un vrai bug, qui ne se montre que sous charge.
+- **Une CI cassée sans toucher à la config.** Une mise à jour silencieuse de Vite (autorisée par le `^` du `package.json`) est passée dans un commit de tests. La nouvelle version refusait un port mal lu qui était ignoré jusque-là. Leçon : relire le diff du lockfile et isoler les mises à jour de dépendances dans leur propre commit.
 
 ### Notes
 <div style="color: #e53e3e; font-weight: 500; font-size: 0.9em; line-height: 1.5; border-left: 2px solid #e53e3e; padding-left: 15px; margin: 20px 0;">
-  🔴 <strong>Initialisation des services</strong><br/>
-  Cette application est hébergée sur des infrastructures <strong>Serverless</strong> (Vercel, Render et Neon). Pour optimiser les ressources, ces services entrent en "veille" après une période d'inactivité.<br/><br/>
-  Lors du premier accès, un <strong>"Cold Start"</strong> d'environ 60 secondes peut survenir le temps de :
-  <ul style="margin: 5px 0;">
-    <li>1. Provisionner les containers d'exécution (Vercel/Render).</li>
-    <li>2. Réactiver l'instance de la base de données PostgreSQL (Neon).</li>
-    <li>3. Charger les dépendances et initialiser le runtime.</li>
-  </ul><br/>
-  Une fois réveillée, l'application répond instantanément. Merci de votre patience!
+  🔴 <strong>Premier chargement</strong><br/>
+  La démo publique est hébergée sur des offres gratuites (Vercel, Render, Neon) qui se mettent en veille après inactivité. Le premier accès peut prendre environ 60 secondes, le temps de réveiller l'API et la base. Ensuite, l'application répond normalement.
 </div>
 
 <div style="color: #3b82f6; font-weight: 500; font-size: 0.9em; line-height: 1.5; border-left: 2px solid #3b82f6; padding-left: 15px; margin: 20px 0;">
-  🔵 <strong>Données de démonstration</strong><br/>
-  L'application est peuplée avec des données fictives pour permettre une exploration complète des trois espaces sans création de compte.<br/><br/>
+  🔵 <strong>Démo en un clic</strong><br/>
+  Sur les pages de connexion, choisissez un rôle (administrateur, directeur, secrétaire, professeur ou étudiant) : vous êtes connecté avec un compte de démonstration en lecture seule. Aucun identifiant à recopier. L'interface est en français.
+</div>
 
-  Administrateurs :
-  <ul style="margin: 5px 0;">
-    <li>Emma : emp1 Emma1234-</li>
-  </ul><br/>
-  Professeurs :
-  <ul style="margin: 5px 0;">
-    <li>Curry : CURS14151988RN0 curry.</li>
-    <li>Rihanna : FENR20351988PF0 Rihanna1234-</li>
-  </ul><br/>
-  Etudiants :
-  <ul style="margin: 5px 0;">
-    <li>Koffi : ABAK1628199914 ABAKbienvenido29.</li>
-    <li>Wei : CHEW7758200122 Wei1234-.</li>
-  </ul><br/>
+<div style="font-size: 0.9em; line-height: 1.5; border-left: 2px solid #64748b; padding-left: 15px; margin: 20px 0;">
+  📂 <strong>Code source et documentation</strong><br/>
+  <a href="https://github.com/TesoroGild/MyUAAcademia">github.com/TesoroGild/MyUAAcademia</a> : architecture, pipeline, décisions techniques et configuration sont documentées dans le dossier <code>docs/</code>.
 </div>
