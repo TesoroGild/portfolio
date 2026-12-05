@@ -1,0 +1,104 @@
+---
+import { ui } from '../i18n/ui';
+
+const lang = Astro.url.pathname.includes('/en') ? 'en' : 'fr';
+const t = ui[lang];
+---
+
+<div class="term" aria-hidden="true">
+	<div class="bar">
+		<span class="dots"><i></i><i></i><i></i></span>
+		<span class="host">gilderick@montreal: ~</span>
+	</div>
+	<pre><span class="p">$</span> <span class="o">whoami</span>
+<span class="s">"Gildérick BOSSOU"</span> <span class="k">--role</span> full-stack,devops
+<span class="p">$</span> <span class="o">cat stack.txt</span>
+angular  typescript  java  c#  python
+docker  aws  terraform  kubernetes
+<span class="p">$</span> <span class="o">ls {t['term.projects']}/</span>
+myua-academia/  miandabou-accessoires/
+<span class="p">$</span> <span class="cursor"></span></pre>
+</div>
+
+<style>
+	.term {
+		width: 100%;
+		overflow: hidden;
+		background: var(--surface);
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radius);
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+	}
+
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.6rem 0.9rem;
+		border-bottom: 1px solid var(--border);
+		color: var(--text-subtle);
+		font-size: var(--text-xs);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.dots {
+		display: flex;
+		gap: 0.4rem;
+	}
+
+	.dots i {
+		display: block;
+		width: 0.6rem;
+		height: 0.6rem;
+		border-radius: 50%;
+	}
+
+	.dots i:nth-child(1) {
+		background: var(--red);
+	}
+	.dots i:nth-child(2) {
+		background: var(--yellow);
+	}
+	.dots i:nth-child(3) {
+		background: var(--accent);
+	}
+
+	pre {
+		margin: 0;
+		padding: 1rem 1.1rem;
+		font: inherit;
+		line-height: 1.8;
+		color: var(--text-muted);
+		white-space: pre-wrap;
+	}
+
+	.p {
+		color: var(--accent);
+	}
+	.o {
+		color: var(--text);
+	}
+	.s {
+		color: var(--yellow-text);
+	}
+	.k {
+		color: var(--red);
+	}
+
+	.cursor {
+		display: inline-block;
+		width: 0.55em;
+		height: 1.05em;
+		vertical-align: text-bottom;
+		background: var(--yellow);
+		animation: blink 1.1s steps(1) infinite;
+	}
+
+	@keyframes blink {
+		50% {
+			opacity: 0;
+		}
+	}
+</style>

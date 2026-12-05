@@ -1,89 +1,190 @@
 ---
 import Icon from './Icon.astro';
+import { ui } from '../i18n/ui';
+
+const lang = Astro.url.pathname.includes('/en') ? 'en' : 'fr';
+const t = ui[lang];
+
+/** `learning: true` = en cours d'apprentissage (badge en pointillé) */
+const groups = [
+	{
+		title: 'Full Stack',
+		icon: 'code',
+		desc: t['skills.fs.desc'],
+		items: [
+			{ label: 'Angular', icon: 'angular' },
+			{ label: 'TypeScript', icon: 'typescript' },
+			{ label: 'Tailwind', icon: 'tailwind' },
+			{ label: 'API REST', icon: 'api' },
+			{ label: 'Java', icon: 'java' },
+			{ label: 'C#', icon: 'csharp' },
+			{ label: 'Python', icon: 'python' },
+		],
+	},
+	{
+		title: 'DevOps',
+		icon: 'infinite',
+		desc: t['skills.devops.desc'],
+		items: [
+			{ label: 'Docker', icon: 'docker' },
+			{ label: 'GitHub Actions', icon: 'github-logo' },
+			{ label: 'AWS', icon: 'aws' },
+			{ label: 'Azure', icon: 'azure' },
+			{ label: 'Terraform', icon: 'terraform' },
+			{ label: 'Kubernetes', icon: 'kubernetes' },
+			{ label: 'Prometheus', icon: 'prometheus', learning: true },
+			{ label: 'Grafana', icon: 'grafana', learning: true },
+		],
+	},
+] as const;
+
+const mainframe = ['COBOL', 'JCL', 'DB2', 'z/OS'];
 ---
 
-<section class="box skills">
-	<div class="stack gap-2 lg:gap-4">
-		<Icon icon="terminal-window" color="var(--accent-regular)" size="2.5rem" gradient />
-		<h2>Full Stack</h2>
-		<div>
-			<div><Icon icon="angular" color="var(--accent-regular)" size="1.33em" /> Angular</div>
-			<div><Icon icon="typescript" color="var(--accent-regular)" size="1.33em" /> Typescript</div>
-			<div><Icon icon="tailwind" color="var(--accent-regular)" size="1.33em" /> Tailwind</div>
-			<div><Icon icon="api" color="var(--accent-regular)" size="1.33em" /> API</div>
-			<div><Icon icon="java" color="var(--accent-regular)" size="1.33em" /> Java</div>
-			<div><Icon icon="csharp" color="var(--accent-regular)" size="1.33em" /> C#</div>
-			<div><Icon icon="python" color="var(--accent-regular)" size="1.33em" /> Python</div>
-		</div>
+<div class="skills">
+	<div class="cards">
+		{
+			groups.map((g) => (
+				<article class="card">
+					<h3>
+						<span class="ico">
+							<Icon icon={g.icon} />
+						</span>
+						{g.title}
+					</h3>
+					<p class="desc">{g.desc}</p>
+					<ul class="chips">
+						{g.items.map((it) => (
+							<li
+								class:list={['chip', { learning: 'learning' in it && it.learning }]}
+								title={'learning' in it && it.learning ? t['skills.learning'] : undefined}
+							>
+								{it.label}
+							</li>
+						))}
+					</ul>
+				</article>
+			))
+		}
 	</div>
-	<div class="stack gap-2 lg:gap-4">
-		<Icon icon="infinite" color="var(--accent-regular)" size="2.5rem" gradient />
-		<h2>DevOps</h2>
-		<div>
-			<div><Icon icon="docker" color="var(--accent-regular)" size="1.33em" /> Docker</div>
-			<div><Icon icon="github-logo" color="var(--accent-regular)" size="1.33em" /> Github Actions</div>
-			<div><Icon icon="aws" color="var(--accent-regular)" size="1.33em" /> AWS</div>
-			<div><Icon icon="azure" color="var(--accent-regular)" size="1.33em" /> Azure (base)</div>
-			<div><Icon icon="terraform" color="var(--accent-regular)" size="1.33em" /> Terraform</div>
-			<div><Icon icon="kubernetes" color="var(--accent-regular)" size="1.33em" /> Kubernetes</div>
 
-			<div style="opacity: 0.35;">
-				<div><Icon icon="prometheus" color="var(--accent-regular)" size="1.33em" /> Prometheus</div>
-				<div><Icon icon="grafana" color="var(--accent-regular)" size="1.33em" /> Grafana</div>
-			</div>
-		</div>
+	<div class="interest">
+		<span class="tag">{t['skills.interest']}</span>
+		<b>Mainframe IBM</b>
+		<span class="muted">{t['skills.mainframe.desc']}</span>
+		<ul class="chips">
+			{mainframe.map((m) => <li class="chip learning">{m}</li>)}
+		</ul>
 	</div>
-	<div class="stack gap-2 lg:gap-4" style="opacity: 0.35;">
-		<Icon icon="mainframe" color="var(--accent-regular)" size="2.5rem" gradient />
-		<h2>Mainframes</h2>
-		<div>
-			
-			<div><Icon icon="cobol" color="var(--accent-regular)" size="1.33em" /> Cobol</div>
-			<div><Icon icon="terminal" color="var(--accent-regular)" size="1.33em" /> JCL</div>
-			<div><Icon icon="database" color="var(--accent-regular)" size="1.33em" /> DB2</div>
-			<div><Icon icon="zos" color="var(--accent-regular)" size="1.33em" /> IBM z/OS</div>
-			<div><Icon icon="containers" color="var(--accent-regular)" size="1.33em" /> VSAM</div>
-		</div>
-	</div>
-</section>
+</div>
 
 <style>
-	.box {
-		border: 1px solid var(--gray-800);
-		border-radius: 0.75rem;
+	.cards {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.card {
 		padding: 1.5rem;
-		background-color: var(--gray-999_40);
-		box-shadow: var(--shadow-sm);
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
 	}
 
-	.skills {
+	h3 {
 		display: flex;
-		flex-direction: column;
-		gap: 3rem;
+		align-items: center;
+		gap: 0.6rem;
+		font-size: var(--text-md);
 	}
 
-	.skills h2 {
-		font-size: var(--text-lg);
+	.ico {
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		font-size: 1.05rem;
+		color: var(--accent);
+		background: var(--accent-soft);
+		border-radius: var(--radius-sm);
 	}
 
-	.skills p {
-		color: var(--gray-400);
+	.desc {
+		margin: 0.6rem 0 1rem;
+		font-size: var(--text-sm);
+		color: var(--text-muted);
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.2rem 0.55rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--text);
+		background: var(--surface-2);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+	}
+
+	.chip.learning {
+		color: var(--text-subtle);
+		background: transparent;
+		border-style: dashed;
+	}
+
+	/* Centre d'intérêt : la seule touche rouge de la page */
+	.interest {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem 1rem;
+		margin-top: 1rem;
+		padding: 0.9rem 1.25rem;
+		font-size: var(--text-sm);
+		background: var(--red-soft);
+		border: 1px dashed color-mix(in srgb, var(--red) 45%, transparent);
+		border-radius: var(--radius);
+	}
+
+	.interest b {
+		color: var(--text);
+		font-weight: 600;
+	}
+
+	.muted {
+		color: var(--text-muted);
+	}
+
+	.tag {
+		padding: 0.15rem 0.55rem;
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--red);
+		border: 1px solid color-mix(in srgb, var(--red) 45%, transparent);
+		border-radius: 999px;
+	}
+
+	.interest .chip {
+		border-color: color-mix(in srgb, var(--red) 35%, transparent);
 	}
 
 	@media (min-width: 50em) {
-		.box {
-			border-radius: 1.5rem;
-			padding: 2.5rem;
-		}
-
-		.skills {
-			display: grid;
-			grid-template-columns: repeat(3, 1fr);
-			gap: 5rem;
-		}
-
-		.skills h2 {
-			font-size: var(--text-2xl);
+		.cards {
+			grid-template-columns: 1fr 1fr;
+			gap: 1.25rem;
 		}
 	}
 </style>

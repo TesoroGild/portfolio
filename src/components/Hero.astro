@@ -1,26 +1,31 @@
 ---
-import { undefined } from 'astro:schema';
-
 interface Props {
 	title: string;
 	tagline?: string;
+	eyebrow?: string;
+	/** Affiche un « > » façon prompt devant le titre */
+	prompt?: boolean;
 	align?: 'start' | 'center';
-	link?: string
+	link?: string;
 }
 
-const { align = 'center', tagline, title, link } = Astro.props;
+const { align = 'center', tagline, title, link, eyebrow, prompt = false } = Astro.props;
 ---
 
 <div class:list={['hero stack gap-4', align]}>
 	<div class="stack gap-2">
+		{eyebrow && <span class="eyebrow">{eyebrow}</span>}
 		<h1 class="title">
-			{link?.trim() ?  (
-				<a href={link} target="_blank" rel="noopener noreferrer">
-					{title}
-				</a>
-			) : (
-				title
-			)}
+			{prompt && <span class="prompt" aria-hidden="true">&gt; </span>}
+			{
+				link?.trim() ? (
+					<a href={link} target="_blank" rel="noopener noreferrer">
+						{title}
+					</a>
+				) : (
+					title
+				)
+			}
 		</h1>
 		{tagline && <p class="tagline">{tagline}</p>}
 	</div>
@@ -29,33 +34,52 @@ const { align = 'center', tagline, title, link } = Astro.props;
 
 <style>
 	.hero {
-		font-size: var(--text-lg);
+		font-size: var(--text-md);
 		text-align: center;
 	}
 
 	.title,
 	.tagline {
-		max-width: 37ch;
+		max-width: 38ch;
 		margin-inline: auto;
 	}
 
 	.title {
 		font-size: var(--text-3xl);
-		color: var(--gray-0);
+		color: var(--text);
+	}
+
+	.title a {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-color: var(--border-strong);
+		text-underline-offset: 0.15em;
+	}
+
+	.title a:hover {
+		text-decoration-color: var(--accent);
+	}
+
+	.prompt {
+		color: var(--yellow);
+	}
+
+	.start {
+		text-align: start;
+	}
+
+	.start .title,
+	.start .tagline {
+		margin-inline: unset;
+	}
+
+	.tagline {
+		color: var(--text-muted);
 	}
 
 	@media (min-width: 50em) {
 		.hero {
-			font-size: var(--text-xl);
-		}
-
-		.start {
-			text-align: start;
-		}
-
-		.start .title,
-		.start .tagline {
-			margin-inline: unset;
+			font-size: var(--text-lg);
 		}
 
 		.title {

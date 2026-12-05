@@ -1,74 +1,65 @@
 ---
-import Icon from './Icon.astro';
+import { ui } from '../i18n/ui';
 
 const currentYear = new Date().getFullYear();
+const lang = Astro.url.pathname.includes('/en') ? 'en' : 'fr';
+const t = ui[lang];
 ---
 
 <footer>
-	<div class="group">
-		<p>
-			Designed & Developed in Portland with <a href="https://astro.build/">Astro</a>
-			<Icon icon="rocket-launch" size="1.2em" />
-		</p>
+	<div class="wrapper inner">
 		<p>&copy; {currentYear} Gildérick BOSSOU</p>
+		<p class="links">
+			<a href="https://github.com/TesoroGild" target="_blank" rel="noopener noreferrer">GitHub</a>
+			<a href="https://www.linkedin.com/in/gild%C3%A9rick-bossou/" target="_blank" rel="noopener noreferrer"
+				>LinkedIn</a
+			>
+			<a href="mailto:gilboss85@gmail.com">Email</a>
+		</p>
+		<p class="built">{t['footer.built']}</p>
 	</div>
-	<p class="socials">
-		<a href="https://www.linkedin.com/in/gild%C3%A9rick-bossou/" target="_blank"> Linkedin</a>
-		<a href="https://github.com/TesoroGild" target="_blank"> GitHub</a>
-	</p>
 </footer>
+
 <style>
 	footer {
-		display: flex;
-		flex-direction: column;
-		gap: 3rem;
-		margin-top: auto;
-		padding: 3rem 2rem 3rem;
-		text-align: center;
-		color: var(--gray-400);
+		margin-top: 5rem;
+		padding: 1.75rem 0;
 		font-size: var(--text-sm);
+		color: var(--text-subtle);
+		border-top: 1px solid var(--border);
 	}
 
-	footer a {
-		color: var(--gray-400);
-		text-decoration: 1px solid underline transparent;
-		text-underline-offset: 0.25em;
-		transition: text-decoration-color var(--theme-transition);
-	}
-
-	footer a:hover,
-	footer a:focus {
-		text-decoration-color: currentColor;
-	}
-
-	.group {
+	.inner {
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
+		align-items: center;
+		gap: 0.75rem;
+		text-align: center;
 	}
 
-	.socials {
+	.links {
 		display: flex;
-		justify-content: center;
-		gap: 1rem;
-		flex-wrap: wrap;
+		gap: 1.25rem;
+	}
+
+	a {
+		color: var(--text-muted);
+		text-decoration: none;
+	}
+
+	a:hover {
+		color: var(--accent);
+	}
+
+	.built {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
 	}
 
 	@media (min-width: 50em) {
-		footer {
+		.inner {
 			flex-direction: row;
 			justify-content: space-between;
-			padding: 2.5rem 5rem;
-		}
-
-		.group {
-			flex-direction: row;
-			gap: 1rem;
-			flex-wrap: wrap;
-		}
-
-		.socials {
-			justify-content: flex-end;
 		}
 	}
 </style>
