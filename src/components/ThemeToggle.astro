@@ -5,46 +5,67 @@ import Icon from './Icon.astro';
 <theme-toggle>
 	<button type="button" aria-pressed="false">
 		<span class="sr-only">Thème sombre</span>
+		<span class="knob" aria-hidden="true"></span>
 		<span class="icon light"><Icon icon="sun" /></span>
 		<span class="icon dark"><Icon icon="moon-stars" /></span>
 	</button>
 </theme-toggle>
 
 <style>
+	/* Rail arrondi + pastille ronde, un peu plus haute que le rail, qui glisse sous l'icône active */
 	button {
-		display: flex;
-		padding: 2px;
+		--rail-w: 3.6rem;
+		--rail-h: 1.5rem;
+		--knob: 2.1rem;
+		position: relative;
+		display: block;
+		width: var(--rail-w);
+		height: var(--rail-h);
+		margin-inline: 0.25rem;
+		padding: 0;
 		background: var(--surface-2);
-		border: 1px solid var(--border);
-		border-radius: var(--radius);
+		border: 1px solid var(--border-strong);
+		border-radius: 999px;
 		cursor: pointer;
 	}
 
+	.knob {
+		position: absolute;
+		top: 50%;
+		left: 0;
+		width: var(--knob);
+		height: var(--knob);
+		background: var(--accent);
+		border-radius: 50%;
+		box-shadow: 0 0 0 3px var(--bg);
+		transform: translate(-0.35rem, -50%);
+		transition: transform 0.32s cubic-bezier(0.34, 1.3, 0.5, 1);
+	}
+
+	:global(.theme-dark) .knob {
+		transform: translate(calc(var(--rail-w) - var(--knob) + 0.35rem - 2px), -50%);
+	}
+
 	.icon {
-		position: relative;
+		position: absolute;
+		top: 50%;
 		z-index: 1;
 		display: grid;
 		place-items: center;
-		width: 2rem;
-		height: 1.875rem;
+		width: 1.2rem;
+		height: 1.2rem;
 		font-size: 0.95rem;
 		color: var(--text-subtle);
-		transition: color var(--theme-transition);
+		transform: translate(-50%, -50%);
+		transition: color 0.25s ease;
 	}
 
-	/* Pastille qui glisse sous l'icône active */
-	.icon.light::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		background: var(--accent);
-		border-radius: var(--radius-sm);
-		transition: transform var(--theme-transition);
+	.icon.light {
+		left: calc(var(--knob) / 2 - 0.35rem - 1px);
 	}
 
-	:global(.theme-dark) .icon.light::before {
-		transform: translateX(100%);
+	.icon.dark {
+		left: calc(var(--rail-w) - var(--knob) / 2 + 0.35rem - 3px);
 	}
 
 	:global(html:not(.theme-dark)) .icon.light,
@@ -61,8 +82,19 @@ import Icon from './Icon.astro';
 		color: var(--accent-contrast);
 	}
 
+	button:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 4px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.knob {
+			transition: none;
+		}
+	}
+
 	@media (forced-colors: active) {
-		.icon.light::before {
+		.knob {
 			background-color: SelectedItem;
 		}
 	}

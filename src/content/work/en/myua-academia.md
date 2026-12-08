@@ -11,17 +11,19 @@ tags:
   - Cloud
   - Design
 link: https://my-ua-academia.vercel.app
+role: Design, front end, back end, infrastructure, CI/CD
+stack:
+  - React
+  - Tailwind
+  - .NET 9
+  - PostgreSQL
+  - Docker
+  - Terraform
+  - AWS
+  - GitHub Actions
+  - Playwright
+repo: https://github.com/TesoroGild/MyUAAcademia
 ---
-
-![React](https://img.shields.io/badge/React%2018-gray?logo=react)
-![Tailwind](https://img.shields.io/badge/Tailwind-gray?logo=tailwindcss)
-![.NET](https://img.shields.io/badge/.NET%209-gray?logo=dotnet)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-gray?logo=postgresql)
-![Docker](https://img.shields.io/badge/Docker-gray?logo=docker)
-![Terraform](https://img.shields.io/badge/Terraform-gray?logo=terraform)
-![AWS](https://img.shields.io/badge/AWS-gray?logo=amazonwebservices)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-gray?logo=githubactions)
-![Playwright](https://img.shields.io/badge/Playwright-gray?logo=playwright)
 
 ### At a glance
 MyUA Academia models how a Québec university runs: applications, admission, course registration by session, billing, grades, and employee and contract management. Three roles (student, professor, director/secretary/administrator) each have their own space.

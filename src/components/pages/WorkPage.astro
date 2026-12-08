@@ -1,0 +1,282 @@
+---
+import { getCollection } from 'astro:content';
+import ContactCTA from '../ContactCTA.astro';
+import Hero from '../Hero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ui } from '../../i18n/ui';
+
+interface Props {
+	lang: 'fr' | 'en';
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const base = import.meta.env.BASE_URL;
+
+const projects = (await getCollection('work', ({ id }) => id.startsWith(`${lang}/`))).sort(
+	(a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
+);
+
+// Faux hash de commit, stable d'un build à l'autre
+const hash = (s: string) => {
+	let h = 5381;
+	for (const c of s) h = ((h << 5) + h + c.charCodeAt(0)) >>> 0;
+	return h.toString(16).padStart(8, '0').slice(0, 7);
+};
+const fmt = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-CA' : 'en-CA', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<BaseLayout title={t['work.title']} description={t['work.desc']}>
+	<div class="stack gap-20">
+		<main class="wrapper stack gap-8">
+			<Hero title={t['work.hero.title']} tagline={t['work.desc']} align="start" />
+
+			<div class="log">
+				<div class="log-bar">
+					<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+					<span class="cmd">{t['work.log.cmd']}</span>
+				</div>
+				<ol class="graph">
+					<li class="row">
+						<span class="node head" aria-hidden="true"></span>
+						<code class="hash">{hash('head')}</code>
+						<span class="ref">HEAD → main</span>
+					</li>
+					{
+						projects.map((p) => {
+							const slug = p.id.replace(`${lang}/`, '');
+							return (
+								<li class="row commit-row">
+									<span class="node" aria-hidden="true"></span>
+									<a class="commit" href={`${base}/${lang}/work/${slug}`}>
+										<div class="logo">
+											<img src={p.data.img} alt={p.data.img_alt || ''} loading="lazy" decoding="async" />
+										</div>
+										<div class="info">
+											<div class="meta">
+												<code class="hash">{hash(slug)}</code>
+												<span class="ref y">{fmt.format(p.data.publishDate)}</span>
+											</div>
+											<h2>feat: {p.data.title}</h2>
+											<p>{p.data.description}</p>
+											<ul class="chips">
+												{p.data.stack.slice(0, 6).map((s) => <li>{s}</li>)}
+											</ul>
+											<span class="more">{t['work.view']} →</span>
+										</div>
+									</a>
+								</li>
+							);
+						})
+					}
+					<li class="row last">
+						<span class="node fork" aria-hidden="true"></span>
+						<code class="hash">0000000</code>
+						<span class="init">{t['work.log.init']}</span>
+					</li>
+				</ol>
+			</div>
+		</main>
+		<ContactCTA title={t['contact.cta.title']} buttonText={t['contact.cta.text']} />
+	</div>
+</BaseLayout>
+
+<style>
+	.log {
+		overflow: hidden;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+	}
+
+	.log-bar {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 0.7rem 1rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--text-subtle);
+		border-bottom: 1px solid var(--border);
+	}
+
+	.dots {
+		display: inline-flex;
+		gap: 0.4rem;
+	}
+
+	.dots i {
+		display: block;
+		width: 0.6rem;
+		height: 0.6rem;
+		border-radius: 50%;
+	}
+	.dots i:nth-child(1) { background: var(--red); }
+	.dots i:nth-child(2) { background: var(--yellow); }
+	.dots i:nth-child(3) { background: var(--accent); }
+
+	.graph {
+		margin: 0;
+		padding: 1.2rem 1rem 1.4rem;
+		list-style: none;
+	}
+
+	.row {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		min-height: 2rem;
+		padding-left: 2rem;
+	}
+
+	/* ligne verticale du graphe */
+	.row::before {
+		content: '';
+		position: absolute;
+		left: 0.5rem;
+		top: 0;
+		bottom: 0;
+		width: 2px;
+		background: var(--accent);
+	}
+	.row:first-child::before { top: 50%; }
+	.row.last::before { bottom: 50%; }
+
+	.node {
+		position: absolute;
+		left: 0.1rem;
+		top: 50%;
+		width: 0.9rem;
+		height: 0.9rem;
+		background: var(--surface);
+		border: 2px solid var(--accent);
+		border-radius: 50%;
+		transform: translateY(-50%);
+	}
+	.node.head { background: var(--accent); }
+	.node.fork { border-color: var(--text-subtle); }
+
+	.commit-row {
+		align-items: flex-start;
+		padding-block: 0.45rem;
+	}
+	.commit-row .node { top: 1.4rem; }
+
+	.hash {
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+		color: var(--yellow-text);
+		background: none;
+		border: 0;
+		padding: 0;
+	}
+
+	.ref {
+		padding: 0.1rem 0.5rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--accent);
+		border: 1px solid var(--accent);
+		border-radius: 999px;
+	}
+	.ref.y {
+		color: var(--yellow-text);
+		border-color: var(--yellow);
+	}
+
+	.init {
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+		color: var(--text-subtle);
+	}
+
+	.commit {
+		display: grid;
+		grid-template-columns: 5.5rem 1fr;
+		flex: 1;
+		gap: 1.3rem;
+		padding: 1.1rem 1.3rem;
+		color: inherit;
+		text-decoration: none;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		transition: border-color var(--theme-transition), transform var(--theme-transition);
+	}
+	.commit:hover {
+		color: inherit;
+		border-color: var(--accent);
+		transform: translateX(3px);
+	}
+
+	.logo {
+		display: grid;
+		place-items: center;
+		align-self: start;
+		aspect-ratio: 1;
+		background: var(--surface-2);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+	}
+	.logo img {
+		width: 78%;
+		height: 78%;
+		object-fit: contain;
+	}
+
+	.meta {
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
+		margin-bottom: 0.3rem;
+	}
+
+	h2 {
+		font-size: var(--text-lg);
+	}
+
+	.info p {
+		margin: 0.3rem 0 0.7rem;
+		font-size: var(--text-sm);
+		color: var(--text-muted);
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.chips li {
+		padding: 0.15rem 0.5rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--text);
+		background: var(--surface-2);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+	}
+
+	.more {
+		display: inline-block;
+		margin-top: 0.8rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--accent);
+	}
+
+	@media (max-width: 40em) {
+		.commit {
+			grid-template-columns: 1fr;
+			gap: 0.9rem;
+		}
+		.logo {
+			width: 4.5rem;
+		}
+		.row {
+			flex-wrap: wrap;
+		}
+	}
+</style>

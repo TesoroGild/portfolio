@@ -1,0 +1,162 @@
+---
+import ContactCTA from '../ContactCTA.astro';
+import Hero from '../Hero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ui } from '../../i18n/ui';
+
+interface Props {
+	lang: 'fr' | 'en';
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const qualities = t['about.q'].split('|');
+const steps = [
+	{ n: 1, kind: '', href: 'https://www.linkedin.com/school/coll%C3%A8geprotestantdelom%C3%A9-tokoin/' },
+	{ n: 2, kind: '', href: 'https://new.iai-togo.tg/' },
+	{ n: 3, kind: '', href: 'https://uqam.ca/' },
+	{ n: 4, kind: 'now', href: undefined },
+	{ n: 5, kind: 'next', href: undefined },
+] as const;
+---
+
+<BaseLayout title={t['about.tab']} description={t['about.popup']}>
+	<div class="stack gap-20">
+		<main class="wrapper stack gap-8">
+			<Hero title={t['about.hero.title']} eyebrow={t['about.eyebrow']} align="start" />
+
+			<div class="cols">
+				<div class="intro">
+					<p class="lead">{t['background.p2']}</p>
+					<p>{t['background.p3']}</p>
+					<ul class="chips">
+						{qualities.map((q) => <li>{q}</li>)}
+					</ul>
+				</div>
+
+				<ol class="timeline">
+					{
+						steps.map((s) => (
+							<li class:list={['item', s.kind]}>
+								<span class="dot" aria-hidden="true" />
+								<span class="when">{t[`about.tl${s.n}.when` as keyof typeof t]}</span>
+								<h2>
+									{s.href ? (
+										<a href={s.href} target="_blank" rel="noopener noreferrer">
+											{t[`about.tl${s.n}.title` as keyof typeof t]}
+										</a>
+									) : (
+										t[`about.tl${s.n}.title` as keyof typeof t]
+									)}
+								</h2>
+								<p>{t[`about.tl${s.n}.desc` as keyof typeof t]}</p>
+							</li>
+						))
+					}
+				</ol>
+			</div>
+		</main>
+		<ContactCTA title={t['contact.cta.title']} buttonText={t['contact.cta.text']} />
+	</div>
+</BaseLayout>
+
+<style>
+	.cols {
+		display: grid;
+		gap: 3rem;
+	}
+
+	.intro p {
+		margin-bottom: 1.1rem;
+	}
+	.lead {
+		font-size: var(--text-xl);
+		color: var(--text);
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.chips li {
+		padding: 0.2rem 0.6rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--text);
+		background: var(--surface-2);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+	}
+
+	.timeline {
+		position: relative;
+		margin: 0;
+		padding: 0 0 0 1.8rem;
+		list-style: none;
+		border-left: 2px solid var(--border-strong);
+	}
+	.item {
+		position: relative;
+		padding-bottom: 1.9rem;
+	}
+	.item:last-child {
+		padding-bottom: 0;
+	}
+	.dot {
+		position: absolute;
+		top: 0.35rem;
+		left: calc(-1.8rem - 7px);
+		width: 12px;
+		height: 12px;
+		background: var(--accent);
+		border-radius: 50%;
+	}
+	.when {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--text-subtle);
+	}
+	.item h2 {
+		margin: 0.15rem 0;
+		font-size: var(--text-lg);
+	}
+	.item h2 a {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-color: var(--border-strong);
+		text-underline-offset: 0.2em;
+	}
+	.item h2 a:hover {
+		color: var(--accent);
+		text-decoration-color: var(--accent);
+	}
+	.item p {
+		font-size: var(--text-sm);
+		color: var(--text-muted);
+	}
+
+	/* « Aujourd'hui » : jaune */
+	.now .dot {
+		background: var(--yellow);
+		box-shadow: 0 0 0 4px color-mix(in srgb, var(--yellow) 25%, transparent);
+	}
+	/* Mainframe / observabilité : rouge pointillé, en cours d'apprentissage */
+	.next .dot {
+		background: var(--bg);
+		border: 2px dashed var(--red);
+	}
+	.next h2 {
+		color: var(--red);
+	}
+
+	@media (min-width: 50em) {
+		.cols {
+			grid-template-columns: 1fr 1.2fr;
+			gap: 4rem;
+		}
+	}
+</style>

@@ -13,7 +13,10 @@ export const collections = {
 			tags: z.array(z.string()),
 			img: z.string(),
 			img_alt: z.string().optional(),
-			link: z.string().optional()
+			link: z.string().optional(),
+			repo: z.string().optional(),
+			role: z.string().optional(),
+			stack: z.array(z.string()).default([]),
 		}),
 	}),
 };
